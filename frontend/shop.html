@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | KSK Sanitary</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body><div class="announcement">Free delivery in Karachi on orders above Rs. 25,000</div>
+<header class="header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-mark">K</span><div><strong>KSK</strong><small>SANITARY</small></div></a><nav class="main-nav"><a href="index.html">Home</a><a class="active" href="shop.html">Shop All</a><a href="wholesale.html">Wholesale</a></nav><div class="nav-actions"><a class="icon-btn" href="login.html">♙</a><a class="icon-btn cart-btn" href="cart.html">♡<span id="cartCount">0</span></a></div></div></header>
+<main><section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Complete collection</span><h2>Shop All Products</h2></div></div><div class="product-grid" id="shopProducts"></div></div></section></main>
+<footer class="footer"><div class="container copyright">© 2026 KSK Sanitary</div></footer><script src="js/app.js"></script><script>
+(async()=>{const grid=document.getElementById("shopProducts");const params=new URLSearchParams(location.search);const q=params.get("search")||"";const category=params.get("category")||"";const fallback=[
+{id:1,name:"KSK Wall Mounted Basin Mixer",brand_name:"KSK Premium",retail_price:12850,sale_price:11250},
+{id:2,name:"Grohe Rain Shower Set",brand_name:"Grohe",retail_price:24500,sale_price:21900},
+{id:3,name:"Master Ceramic Counter Basin",brand_name:"Master Sanitary",retail_price:18500},
+{id:4,name:"Faisal One-Piece Toilet",brand_name:"Faisal",retail_price:42000,sale_price:38900},
+{id:5,name:"Roco Wall Hung Toilet",brand_name:"Roco",retail_price:36500},
+{id:6,name:"KSK PPRC Pipe 25mm",brand_name:"KSK Premium",retail_price:1850},
+{id:7,name:"Porta Pedestal Basin",brand_name:"Porta",retail_price:15500,sale_price:13900},
+{id:8,name:"Master Matte Floor Tile",brand_name:"Master Sanitary",retail_price:3200}];
+const products=await fetchJson(`/catalog/products?${category?"category="+encodeURIComponent(category)+"&":""}${q?"search="+encodeURIComponent(q)+"&":""}`,fallback);
+(products.length?products:fallback).forEach(p=>{const c=document.createElement("article");c.className="product-card";c.innerHTML=`<div class="product-image">${p.sale_price?' <span class="badge">Sale</span>':""}</div><div class="product-info"><span class="brand-name">${p.brand_name||"KSK"}</span><h3>${p.name}</h3><div class="price-row"><strong>${formatPKR(p.sale_price||p.retail_price)}</strong>${p.sale_price?"<del>"+formatPKR(p.retail_price)+"</del>":""}</div><button class="add-cart">Add to Cart</button></div>`;c.querySelector("button").onclick=()=>addToCart(p);grid.appendChild(c)});})();
+</script></body></html>
