@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "version": 2,
   "builds": [
     { "src": "backend/src/server.js", "use": "@vercel/node" },
