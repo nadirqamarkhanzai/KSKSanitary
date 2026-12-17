@@ -48,5 +48,5 @@ SELECT id,1,CASE id WHEN 1 THEN 24 WHEN 2 THEN 12 WHEN 3 THEN 18 WHEN 4 THEN 8 W
 FROM products;
 
 INSERT INTO website_settings (`key`,`value`) VALUES
-('store_name','KSK Sanitary'),('currency','PKR'),('whatsapp','923001234567'),
+('store_name','KSK Sanitary'),('currency','PKR'),('whatsapp','923112425497'),
 ('announcement','Free delivery in Karachi on orders above Rs. 25,000'),('shipping_charges','350');
